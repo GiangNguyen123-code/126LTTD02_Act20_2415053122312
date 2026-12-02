@@ -63,6 +63,25 @@ class MainActivity : AppCompatActivity() {
         edtSoLuong.text.clear()
     }
     private fun xuLyChonDon(maDon:String){
+        val don = dsDon.find{it.maDon_2312 == maDon} ?: return
+        maDangChon = don.maDon_2312
 
+        val tien = NumberFormat.getInstance(Locale("vi","VN")).format(don.soLuong_2312*10000L)
+        txtDangChon.text = "Đang chọn: ${don.maDon_2312} . ${don.tenKhach_2312} . ${don.soLuong_2312} ly . ${tien}đ"
+
+        val noiDung = """
+            Mã đơn: ${don.maDon_2312}
+            Tên đầy đủ: ${don.tenKhach_2312}
+            Tên viết tắt: ${don.tenVietTat_2312}
+            Số lượng ban đầu: ${don.soLuong_2312} ly
+            Nhóm phân loại: ${don.nhomDon_2312}
+            Tiền gốc: ${tien}s
+        """.trimIndent()
+
+        AlertDialog.Builder(this)
+            .setTitle("Chi tiết đơn hàng")
+            .setMessage(noiDung)
+            .setPositiveButton("Đóng", null)
+            .show()
     }
 }
